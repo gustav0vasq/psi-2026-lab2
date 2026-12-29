@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "psi-lab"
+version = "0.2.0"
+description = "Laboratorios de Procesamiento de Senales e Imagenes (13318), USACH"
+readme = "README.md"
+requires-python = ">=3.11"
+# Enunciado: el calculo es solo con NumPy y de astropy se usa unicamente astropy.io.fits.
+# SciPy, scikit-image, OpenCV, etc. estan prohibidos, tambien en las pruebas.
+dependencies = ["numpy>=1.26", "matplotlib>=3.8", "astropy>=6"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+psi-lab2 = "psi_lab.lab2.reproducir:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib"
+
+[tool.ruff]
+line-length = 100
