@@ -1,0 +1,48 @@
+% Informe del Laboratorio 2 (PSI 2-2026). Maximo 12 paginas en total.
+% Cada seccion vive en su propio archivo en secciones/, con un solo responsable.
+% Las figuras NO se copian aqui: se toman de ../out/, que genera `psi-lab2`.
+% Compilar desde la raiz:  psi-lab2 && (cd informe && latexmk -pdf lab2.tex)
+\documentclass[10pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish, es-noshorthands]{babel}
+\usepackage[a4paper, margin=2cm]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.07}\renewcommand{\floatpagefraction}{0.85}\setcounter{topnumber}{3}\setcounter{totalnumber}{4}
+\usepackage[section]{placeins}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{../out/}}  % figuras generadas por psi-lab2
+
+% \figura{archivo.png}{ancho como fraccion de \linewidth}{leyenda}{etiqueta}
+\newcommand{\figura}[4]{%
+  \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=#2\linewidth]{#1}
+    \caption{#3}
+    \label{#4}
+  \end{figure}}
+
+\title{Laboratorio 2: del píxel al catálogo\\
+       \large Procesamiento de Señales e Imágenes 2-2026}
+\author{Integrantes (completar)}
+\date{Profesores: Miguel Cárcamo, Ricardo Navarrete \\ Enero de 2027}
+
+\begin{document}
+\maketitle
+
+\input{secciones/introduccion}
+\input{secciones/caracterizacion}
+\input{secciones/herramientas}
+\input{secciones/contraste}
+\input{secciones/inyeccion}
+\input{secciones/catalogo}
+\input{secciones/epocas}
+\input{secciones/hough}
+\input{secciones/bordes}
+\input{secciones/conclusiones}
+
+\end{document}

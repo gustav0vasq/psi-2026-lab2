@@ -1,0 +1,17 @@
+services:
+  tests:
+    build:
+      context: .
+      target: dev
+    image: psi-lab2:dev
+
+  lab2:
+    build:
+      context: .
+      target: runtime
+    image: psi-lab2:runtime
+    # Los resultados quedan a nombre del usuario del host, no de root
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    volumes:
+      - ${PSI_DATOS:-./data}:/data:ro
+      - ./out:/out

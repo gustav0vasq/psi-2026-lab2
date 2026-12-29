@@ -1,0 +1,27 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.DS_Store
+# Resultados y datos: no se versionan
+out/*
+!out/.gitkeep
+data/*
+!data/.gitkeep
+*.fits
+*.zip
+*.pdf
+!informe/lab2.pdf
+# LaTeX (informe/): archivos auxiliares de compilacion
+*.aux
+*.log
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+informe/*.out
